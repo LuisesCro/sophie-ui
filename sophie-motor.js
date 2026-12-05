@@ -86,6 +86,8 @@
       valorTexto = fmt(bruto, c.campo);
       if (c.direccion === 'min') {
         estado = v >= c.umbral_num ? 'pass' : (v >= c.alerta_num ? 'alerta' : 'fail');
+        // Rango con techo (C5: precio entre $25 y $60).
+        if (typeof c.max_num === 'number' && v > c.max_num) estado = 'fail';
       } else { // max
         estado = v <= c.umbral_num ? 'pass' : (v <= c.alerta_num ? 'alerta' : 'fail');
       }
@@ -95,11 +97,7 @@
     if (estado === 'pass' && c.id === 1 && datos && /baj|descend|caída|caida/i.test(String(datos.tendencia || ''))) {
       estado = 'alerta';
     }
-    if (estado === 'pass' && c.id === 4 && datos && Array.isArray(datos.topReviews)) {
-      var maxTop = Math.max.apply(null, datos.topReviews.map(num).filter(function (n) { return !isNaN(n); }));
-      if (maxTop > 1000) estado = 'fail';
-      else if (maxTop > 500) estado = 'alerta';
-    }
+    // C4: desde el 5 dic 2026 cuenta solo el promedio (sin tope del top 3).
     if (estado === 'pass' && c.id === 8 && datos && !isNaN(num(datos.roi)) && num(datos.roi) < 100) {
       estado = 'alerta';
     }

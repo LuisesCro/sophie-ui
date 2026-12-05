@@ -61,7 +61,7 @@ function grupo(t) { salida.push("\n" + t); }
 
 const DATOS_GO = {
   searchVolume: 22400, tendencia: "estable", averageRevenue: 8200, concentracionTop1: 28,
-  averageReviews: 280, topReviews: [310, 290, 240], averagePrice: 24.99, keywordsCerebro: 64,
+  averageReviews: 280, topReviews: [310, 290, 240], averagePrice: 29.99, keywordsCerebro: 64,
   margenAntesPPC: 38, roi: 145, costoAterrizadoPct: 26, moq: 200, unidadesPosibles: 280,
 };
 const JUICIOS_GO = { 6: { estado: "pass" }, 9: { estado: "pass" }, 12: { estado: "alerta" }, 13: { estado: "pass" } };

@@ -77,10 +77,12 @@
     },
 
     {
-      id: 4, fase: 1, veto: false, alerta_num: 500,
+      // Luis, 5 dic 2026: promedio del top 10 menor que 500, sin tope
+      // individual para el top 3 (antes ≤ 300 y ningún top 3 sobre 500).
+      id: 4, fase: 1, veto: false, alerta_num: 600,
       criterio: 'Reseñas y ratio ventas/reseñas',
-      umbral: 'Average Reviews ≤ 300 · ningún top 3 sobre 500',
-      campo: 'averageReviews', direccion: 'max', umbral_num: 300,
+      umbral: 'Average Reviews < 500',
+      campo: 'averageReviews', direccion: 'max', umbral_num: 499,
       extra: 'ratioVentasReviews',
       por_que: 'El conteo de reseñas te dice la barrera de entrada. El ratio ventas/reseñas te dice cuánto te va a costar cruzarla. Si un producto tiene 100 reseñas y vende 400 unidades al mes, los clientes compran sin necesitar ver cientos de reseñas primero. Si el ratio es 0.5, necesitas cientos de reseñas antes de vender bien: ese es el mercado más caro de entrar.',
       leccion: 'El costo de entrada a un nicho no se mide en dólares, se mide en reseñas.',
@@ -89,11 +91,13 @@
     },
 
     {
+      // Luis, 5 dic 2026: precio de venta entre $25 y $60 (antes ≥ $20).
+      // Entre $20 y $25 queda en alerta; sobre $60 falla (ver max_num en el motor).
       id: 5, fase: 1, veto: false, alerta_num: 20,
       criterio: 'Precio promedio de venta',
-      umbral: 'Average Price ≥ $20 (ideal ≥ $25)',
-      campo: 'averagePrice', direccion: 'min', umbral_num: 20,
-      por_que: 'El precio de venta es el techo de todo lo demás. Con las tarifas FBA de 2026, un producto de $15 no tiene margen viable después de fees, COGS y envío. El piso real hoy es $20, y para tener colchón cómodo para PPC y diferenciación el objetivo es $25 o más.',
+      umbral: 'Average Price entre $25 y $60',
+      campo: 'averagePrice', direccion: 'min', umbral_num: 25, max_num: 60,
+      por_que: 'El precio de venta es el techo de todo lo demás. Con las tarifas FBA de 2026, un producto de $15 no tiene margen viable después de fees, COGS y envío. El piso es $25: por debajo no queda colchón para PPC y diferenciación. Y el techo es $60: más caro sube el capital de inventario y el comprador pide más reseñas antes de arriesgarse.',
       leccion: 'El precio define cuánto puedes gastar en publicidad. Sin margen no hay ranking.',
       error_comun: 'Elegir un producto barato pensando que se vende más fácil. Barato significa que no puedes anunciarlo.',
       glosario: ['FBA fees', 'COGS']
