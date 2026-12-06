@@ -43,9 +43,12 @@
     /* ---------- FASE 1 — VALIDACIÓN INICIAL ---------- */
 
     {
-      id: 1, fase: 1, veto: true, alerta_num: 4500,
+      // PRUEBA (Luis, 6 dic 2026): entre 3,000 y 4,499 queda en alerta en vez
+      // de fallar. El volumen que se mide es el del TEMA (suelo conservador),
+      // así que la demanda real suele estar por encima.
+      id: 1, fase: 1, veto: true, alerta_num: 3000,
       criterio: 'Tendencia y volumen de mercado',
-      umbral: 'SV ≥ 4,500 + tendencia estable o alcista',
+      umbral: 'SV ≥ 4,500 + tendencia estable o alcista (3,000–4,499 en alerta)',
       campo: 'searchVolume', direccion: 'min', umbral_num: 4500,
       extra: 'tendencia',
       por_que: 'El volumen mide cuánta gente busca. La tendencia mide si ese interés está creciendo o muriendo. Un mercado estable es predecible: puedes planificar inventario. Un mercado en caída es una trampa, porque cuando llegues con tu producto la demanda ya habrá bajado más.',
@@ -79,11 +82,17 @@
     {
       // Luis, 5 dic 2026: promedio del top 10 menor que 500, sin tope
       // individual para el top 3 (antes ≤ 300 y ningún top 3 sobre 500).
-      id: 4, fase: 1, veto: false, alerta_num: 600,
-      criterio: 'Reseñas y ratio ventas/reseñas',
-      umbral: 'Average Reviews < 500',
+      // PRUEBA (Luis, 6 dic 2026): pasa si el promedio O la MEDIANA de
+      // reseñas del top 10 queda bajo 500. La mediana no la rompe un solo
+      // gigante con miles de reseñas; si la mitad del top 10 está bajo 500,
+      // un vendedor nuevo puede entrar. Mediana 500–800 = alerta.
+      id: 4, fase: 1, veto: false, alerta_num: 800,
+      criterio: 'Reseñas: barrera de entrada',
+      umbral: 'Average Reviews < 500, o la mediana del top 10 < 500',
       campo: 'averageReviews', direccion: 'max', umbral_num: 499,
       extra: 'ratioVentasReviews',
+      mediana: { campo: 'medianaReviews', pasa: 499, alerta: 800,
+      aviso: 'Pasa por la mediana: hay 1–2 competidores con miles de reseñas. Al inicio no compitas por la keyword principal; entra por las de cola larga. Primeras reseñas: si tienes marca registrada (Brand Registry), usa Vine; si no, usa el botón «Solicitar una reseña» en cada pedido y un precio de lanzamiento con cupón.' },
       por_que: 'El conteo de reseñas te dice la barrera de entrada. El ratio ventas/reseñas te dice cuánto te va a costar cruzarla. Si un producto tiene 100 reseñas y vende 400 unidades al mes, los clientes compran sin necesitar ver cientos de reseñas primero. Si el ratio es 0.5, necesitas cientos de reseñas antes de vender bien: ese es el mercado más caro de entrar.',
       leccion: 'El costo de entrada a un nicho no se mide en dólares, se mide en reseñas.',
       error_comun: 'Ver búsquedas altas y asumir oportunidad, ignorando la muralla social que la competencia ya construyó.',
@@ -93,10 +102,11 @@
     {
       // Luis, 5 dic 2026: precio de venta entre $25 y $60 (antes ≥ $20).
       // Entre $20 y $25 queda en alerta; sobre $60 falla (ver max_num en el motor).
+      // PRUEBA (Luis, 6 dic 2026): sobre $60 y hasta $80 queda en alerta.
       id: 5, fase: 1, veto: false, alerta_num: 20,
       criterio: 'Precio promedio de venta',
-      umbral: 'Average Price entre $25 y $60',
-      campo: 'averagePrice', direccion: 'min', umbral_num: 25, max_num: 60,
+      umbral: 'Average Price entre $25 y $60 ($20–24.99 y $60–80 en alerta)',
+      campo: 'averagePrice', direccion: 'min', umbral_num: 25, max_num: 60, max_alerta_num: 80,
       por_que: 'El precio de venta es el techo de todo lo demás. Con las tarifas FBA de 2026, un producto de $15 no tiene margen viable después de fees, COGS y envío. El piso es $25: por debajo no queda colchón para PPC y diferenciación. Y el techo es $60: más caro sube el capital de inventario y el comprador pide más reseñas antes de arriesgarse.',
       leccion: 'El precio define cuánto puedes gastar en publicidad. Sin margen no hay ranking.',
       error_comun: 'Elegir un producto barato pensando que se vende más fácil. Barato significa que no puedes anunciarlo.',
@@ -208,9 +218,9 @@
     // Nomenclatura vigente: 'Monthly Revenue' y 'Price'
     // (antes 'Average Revenue' y 'Average Monthly Price').
     blackBox: [
-      { campo: 'Search Volume',       min: 4500, max: null, nota: 'sin máximo' },
+      { campo: 'Search Volume',       min: 3000, max: null, nota: 'sin máximo' },
       { campo: 'Monthly Sales Units', min: 300,  max: null },
-      { campo: 'Review Count',        min: null, max: 500 },
+      { campo: 'Review Count',        min: null, max: 1000 },
       { campo: 'Monthly Revenue',     min: 4500, max: null, moneda: true },
       { campo: 'Price',               min: 20,   max: 60, moneda: true, nota: 'ideal desde $25' },
       { campo: 'Word Count',          min: 2,    max: null }

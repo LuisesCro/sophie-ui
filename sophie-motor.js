@@ -77,7 +77,7 @@
       }
     }
     var v = num(bruto);
-    var estado, valorTexto;
+    var estado, valorTexto, aviso = '';
 
     if (isNaN(v)) {
       estado = 'alerta';
@@ -87,13 +87,24 @@
       if (c.direccion === 'min') {
         estado = v >= c.umbral_num ? 'pass' : (v >= c.alerta_num ? 'alerta' : 'fail');
         // Rango con techo (C5: precio entre $25 y $60).
-        if (typeof c.max_num === 'number' && v > c.max_num) estado = 'fail';
+        if (typeof c.max_num === 'number' && v > c.max_num)
+          estado = (typeof c.max_alerta_num === 'number' && v <= c.max_alerta_num) ? 'alerta' : 'fail';
       } else { // max
         estado = v <= c.umbral_num ? 'pass' : (v <= c.alerta_num ? 'alerta' : 'fail');
       }
     }
 
     // Condiciones adicionales del prompt que degradan un pass.
+    // C4 · mediana: un solo gigante dispara el promedio pero no la mediana.
+    // Si la mitad del top 10 está bajo el umbral, el criterio pasa.
+    if (c.mediana && estado !== 'pass' && datos) {
+      var md = num(datos[c.mediana.campo]);
+      if (!isNaN(md)) {
+        if (md <= c.mediana.pasa) { estado = 'pass'; valorTexto += ' · mediana ' + fmt(md); aviso = c.mediana.aviso || ''; }
+        else if (md <= c.mediana.alerta && estado === 'fail') { estado = 'alerta'; valorTexto += ' · mediana ' + fmt(md); }
+      }
+    }
+
     if (estado === 'pass' && c.id === 1 && datos && /baj|descend|caída|caida/i.test(String(datos.tendencia || ''))) {
       estado = 'alerta';
     }
@@ -114,6 +125,7 @@
       umbral_num: c.umbral_num,
       direccion: c.direccion,
       estado: estado,
+      aviso: aviso,
       por_que: c.por_que, leccion: c.leccion,
       error_comun: c.error_comun, glosario: c.glosario
     };
