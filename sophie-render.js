@@ -145,6 +145,7 @@
             '<span class="s-fila__chev">' + (tieneLeccion ? '&#9656;' : '') + '</span>' +
           '</button>' +
           barraUmbral(f) +
+          (f.aviso ? '<p class="s-fila__aviso">&#9888; ' + esc(f.aviso) + '</p>' : '') +
           leccion +
         '</div>';
     }).join('');

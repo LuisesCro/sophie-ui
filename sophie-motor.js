@@ -77,7 +77,7 @@
       }
     }
     var v = num(bruto);
-    var estado, valorTexto;
+    var estado, valorTexto, aviso = '';
 
     if (isNaN(v)) {
       estado = 'alerta';
@@ -100,7 +100,7 @@
     if (c.mediana && estado !== 'pass' && datos) {
       var md = num(datos[c.mediana.campo]);
       if (!isNaN(md)) {
-        if (md <= c.mediana.pasa) { estado = 'pass'; valorTexto += ' · mediana ' + fmt(md); }
+        if (md <= c.mediana.pasa) { estado = 'pass'; valorTexto += ' · mediana ' + fmt(md); aviso = c.mediana.aviso || ''; }
         else if (md <= c.mediana.alerta && estado === 'fail') { estado = 'alerta'; valorTexto += ' · mediana ' + fmt(md); }
       }
     }
@@ -125,6 +125,7 @@
       umbral_num: c.umbral_num,
       direccion: c.direccion,
       estado: estado,
+      aviso: aviso,
       por_que: c.por_que, leccion: c.leccion,
       error_comun: c.error_comun, glosario: c.glosario
     };

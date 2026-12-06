@@ -344,6 +344,7 @@
 }
 
 .s-fila__cifras b { font-weight: 700; }
+.s-fila__aviso { margin: 0 14px 12px 44px; padding: 8px 12px; border-left: 3px solid var(--s-warn); background: rgba(255,170,0,.08); border-radius: 6px; font-size: 13px; line-height: 1.45; }
 .s-fila[data-estado="pass"]   .s-fila__cifras b { color: var(--s-pass); }
 .s-fila[data-estado="alerta"] .s-fila__cifras b { color: var(--s-warn); }
 .s-fila[data-estado="fail"]   .s-fila__cifras b { color: var(--s-fail); }
