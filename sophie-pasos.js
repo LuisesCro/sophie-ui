@@ -146,8 +146,8 @@
           'búsqueda mide intención; las unidades vendidas miden comportamiento real. Un nicho puede tener 10,000 ' +
           'búsquedas y solo 50 ventas al mes — eso es un nicho de curiosos, no de compradores.</p>' +
           '<p><b>Review Count ≤ 1,000</b>: aquí solo descartamos los nichos amurallados. En Fase 1 miramos más fino: ' +
-          'pasa si el promedio del top 10 queda bajo 500 o si hay al menos 3 competidores con menos de 300 reseñas ' +
-          'facturando $5,000 al mes, porque eso prueba que un vendedor nuevo sí puede entrar.</p>' +
+          'pasa si el promedio o la mediana de reseñas del top 10 queda bajo 500. La mediana importa porque un solo ' +
+          'gigante con miles de reseñas dispara el promedio, pero si la mitad del top 10 está bajo 500, un vendedor nuevo sí puede entrar.</p>' +
           '<p><b>Monthly Revenue ≥ $4,500/mes</b>: valida que el nicho tiene tamaño comercial saludable y evita ' +
           'que pierdas tiempo en mercados muertos que no cubrirían tus costos operativos.</p>' +
           '<p><b>Price entre $25 y $60</b>: las tarifas FBA subieron fuerte. Hoy un producto de $15 con FBA ($3–5), ' +

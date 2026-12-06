@@ -95,15 +95,13 @@
     }
 
     // Condiciones adicionales del prompt que degradan un pass.
-    // C4 · espacio para entrar: aunque el promedio no pase, si hay suficientes
-    // competidores chicos ganando dinero, el nicho tiene sitio para uno más.
-    if (c.espacio && estado !== 'pass' && datos) {
-      var alc = num(datos[c.espacio.campo]);
-      if (!isNaN(alc)) {
-        var muralla = typeof c.espacio.techoPromedio === 'number' && v > c.espacio.techoPromedio;
-        if (alc >= c.espacio.pasa && !muralla) { estado = 'pass'; valorTexto += ' · ' + alc + ' competidores alcanzables'; }
-        else if (alc >= c.espacio.pasa && muralla) { estado = 'alerta'; valorTexto += ' · ' + alc + ' competidores alcanzables (promedio muy alto)'; }
-        else if (alc >= c.espacio.alerta && estado === 'fail') { estado = 'alerta'; valorTexto += ' · ' + alc + ' competidores alcanzables'; }
+    // C4 · mediana: un solo gigante dispara el promedio pero no la mediana.
+    // Si la mitad del top 10 está bajo el umbral, el criterio pasa.
+    if (c.mediana && estado !== 'pass' && datos) {
+      var md = num(datos[c.mediana.campo]);
+      if (!isNaN(md)) {
+        if (md <= c.mediana.pasa) { estado = 'pass'; valorTexto += ' · mediana ' + fmt(md); }
+        else if (md <= c.mediana.alerta && estado === 'fail') { estado = 'alerta'; valorTexto += ' · mediana ' + fmt(md); }
       }
     }
 

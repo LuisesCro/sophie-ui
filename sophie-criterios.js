@@ -82,17 +82,16 @@
     {
       // Luis, 5 dic 2026: promedio del top 10 menor que 500, sin tope
       // individual para el top 3 (antes ≤ 300 y ningún top 3 sobre 500).
-      // PRUEBA (Luis, 6 dic 2026): pasa con el promedio < 500 O si hay
-      // espacio para entrar: 3+ competidores con menos de 300 reseñas que
-      // facturan $5,000+ al mes. Un solo gigante ya no tumba el nicho.
+      // PRUEBA (Luis, 6 dic 2026): pasa si el promedio O la MEDIANA de
+      // reseñas del top 10 queda bajo 500. La mediana no la rompe un solo
+      // gigante con miles de reseñas; si la mitad del top 10 está bajo 500,
+      // un vendedor nuevo puede entrar. Mediana 500–800 = alerta.
       id: 4, fase: 1, veto: false, alerta_num: 800,
-      criterio: 'Reseñas y espacio para entrar',
-      umbral: 'Average Reviews < 500, o 3+ competidores con < 300 reseñas que facturan ≥ $5,000/mes',
+      criterio: 'Reseñas: barrera de entrada',
+      umbral: 'Average Reviews < 500, o la mediana del top 10 < 500',
       campo: 'averageReviews', direccion: 'max', umbral_num: 499,
       extra: 'ratioVentasReviews',
-      // Con un promedio sobre 2,000 la muralla es tan alta que el espacio solo
-      // sube el criterio a alerta, nunca a verde.
-      espacio: { campo: 'competidoresAlcanzables', pasa: 3, alerta: 2, maxResenas: 300, minIngreso: 5000, techoPromedio: 2000 },
+      mediana: { campo: 'medianaReviews', pasa: 499, alerta: 800 },
       por_que: 'El conteo de reseñas te dice la barrera de entrada. El ratio ventas/reseñas te dice cuánto te va a costar cruzarla. Si un producto tiene 100 reseñas y vende 400 unidades al mes, los clientes compran sin necesitar ver cientos de reseñas primero. Si el ratio es 0.5, necesitas cientos de reseñas antes de vender bien: ese es el mercado más caro de entrar.',
       leccion: 'El costo de entrada a un nicho no se mide en dólares, se mide en reseñas.',
       error_comun: 'Ver búsquedas altas y asumir oportunidad, ignorando la muralla social que la competencia ya construyó.',
