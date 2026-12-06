@@ -128,9 +128,9 @@
       return '<h1>Configura estos filtros</h1>' +
         '<p class="s-lead">Con <b>[categoria]</b> seleccionada, aplica exactamente estos filtros en Black Box → Keywords.</p>' +
         '<ul class="s-list">' +
-          '<li><b>Search Volume</b> (mínimo): 4,500 — sin máximo</li>' +
+          '<li><b>Search Volume</b> (mínimo): 3,000 — sin máximo</li>' +
           '<li><b>Monthly Sales Units</b> (mínimo): 300</li>' +
-          '<li><b>Review Count</b> (máximo): 500</li>' +
+          '<li><b>Review Count</b> (máximo): 1,000</li>' +
           '<li><b>Monthly Revenue</b> (mínimo): $4,500</li>' +
           '<li><b>Price</b> (mínimo): $25</li>' +
           '<li><b>Price</b> (máximo): $60</li>' +
@@ -138,15 +138,16 @@
         '</ul>' +
         '<h2>¿Por qué estos filtros específicos?</h2>' +
         '<div class="s-card">' +
-          '<p><b>Search Volume ≥ 4,500</b>, sin máximo: asegura un ecosistema de keywords con tráfico real, ' +
+          '<p><b>Search Volume ≥ 3,000</b>, sin máximo: asegura un ecosistema de keywords con tráfico real, ' +
+          'y deja entrar keywords cuyo nicho completo (sumando sus variantes) suele pasar de 4,500. ' +
           'para que el producto indexe y genere ventas orgánicas constantes. No le ponemos techo: más demanda ' +
           'nunca es algo que quieras filtrar fuera.</p>' +
           '<p><b>Monthly Sales Units ≥ 300</b>: el filtro más importante que la mayoría omite. El volumen de ' +
           'búsqueda mide intención; las unidades vendidas miden comportamiento real. Un nicho puede tener 10,000 ' +
           'búsquedas y solo 50 ventas al mes — eso es un nicho de curiosos, no de compradores.</p>' +
-          '<p><b>Review Count ≤ 500</b>: es la misma barrera que usamos en Fase 1, donde el promedio de reseñas ' +
-          'del top 10 tiene que quedar por debajo de 500. Más arriba, cada reseña que te falta te cuesta publicidad ' +
-          'antes de vender bien.</p>' +
+          '<p><b>Review Count ≤ 1,000</b>: aquí solo descartamos los nichos amurallados. En Fase 1 miramos más fino: ' +
+          'pasa si el promedio del top 10 queda bajo 500 o si hay al menos 3 competidores con menos de 300 reseñas ' +
+          'facturando $5,000 al mes, porque eso prueba que un vendedor nuevo sí puede entrar.</p>' +
           '<p><b>Monthly Revenue ≥ $4,500/mes</b>: valida que el nicho tiene tamaño comercial saludable y evita ' +
           'que pierdas tiempo en mercados muertos que no cubrirían tus costos operativos.</p>' +
           '<p><b>Price entre $25 y $60</b>: las tarifas FBA subieron fuerte. Hoy un producto de $15 con FBA ($3–5), ' +

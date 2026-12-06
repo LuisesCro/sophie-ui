@@ -87,13 +87,26 @@
       if (c.direccion === 'min') {
         estado = v >= c.umbral_num ? 'pass' : (v >= c.alerta_num ? 'alerta' : 'fail');
         // Rango con techo (C5: precio entre $25 y $60).
-        if (typeof c.max_num === 'number' && v > c.max_num) estado = 'fail';
+        if (typeof c.max_num === 'number' && v > c.max_num)
+          estado = (typeof c.max_alerta_num === 'number' && v <= c.max_alerta_num) ? 'alerta' : 'fail';
       } else { // max
         estado = v <= c.umbral_num ? 'pass' : (v <= c.alerta_num ? 'alerta' : 'fail');
       }
     }
 
     // Condiciones adicionales del prompt que degradan un pass.
+    // C4 · espacio para entrar: aunque el promedio no pase, si hay suficientes
+    // competidores chicos ganando dinero, el nicho tiene sitio para uno más.
+    if (c.espacio && estado !== 'pass' && datos) {
+      var alc = num(datos[c.espacio.campo]);
+      if (!isNaN(alc)) {
+        var muralla = typeof c.espacio.techoPromedio === 'number' && v > c.espacio.techoPromedio;
+        if (alc >= c.espacio.pasa && !muralla) { estado = 'pass'; valorTexto += ' · ' + alc + ' competidores alcanzables'; }
+        else if (alc >= c.espacio.pasa && muralla) { estado = 'alerta'; valorTexto += ' · ' + alc + ' competidores alcanzables (promedio muy alto)'; }
+        else if (alc >= c.espacio.alerta && estado === 'fail') { estado = 'alerta'; valorTexto += ' · ' + alc + ' competidores alcanzables'; }
+      }
+    }
+
     if (estado === 'pass' && c.id === 1 && datos && /baj|descend|caída|caida/i.test(String(datos.tendencia || ''))) {
       estado = 'alerta';
     }
